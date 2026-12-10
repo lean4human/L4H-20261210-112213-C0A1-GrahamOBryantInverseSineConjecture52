@@ -24,6 +24,30 @@
           "value": "原文提出这一猜想，希望借此限制 Fraenkel 铺砌猜想反例的模数。行和不等式只使用正弦的绝对值，而结论指定了实际的剩余类。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity and strict threshold imply q>1. Unit products have nonzero sine denominators. The diagonal and all equality cases of the weak sum and row inequalities are retained.",
+        "correspondence": {
+          "conclusion": "The implication yields q=2^n−1 in ℕ and equality of ordinary residue images in ZMod q with powers 2^0 through 2^(n−1).",
+          "correspondence": "Finite reindexing preserves every row and all summands. Reduced product residues preserve absolute sine and nonzero denominators under the premises. The complete conjunction is unchanged.",
+          "definitions": "Positive integer lifts p_i are units modulo q. Lean takes the reduced residue of p_k times the modular inverse of p_i and uses real absolute sine, invariant under changing integer lifts.",
+          "hypotheses": "Universal positive natural n,q and injective positive tuple p, individual coprimality, strict real threshold q>(7/4)^n, weak natural sum bound and full row inequality for every k.",
+          "reviewer": "site-review-D5p2BHqYC0DH4UxN44lmE70xNIo3G2CdYnKcICVXZ94",
+          "scope": "This is the original auxiliary Conjecture 5.2. Its modulus-only question, the archive repairs, other numbered conjectures and the main Fraenkel tiling conjecture have separate scope.",
+          "source_statement": "Conjecture 5.2, §5, printed p. 302 (PDF p. 20), DOI 10.4064/aa118-3-4. The Introduction p. 283 defines the modular inverse and §4.2 p. 297 gives the positive numerator context."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the row via BigOperators, Fin, ZMod and real trigonometry. The separate solution imports the pinned TrureTuring module and awaits service and topic repository CI verification.",
+        "domains": "Natural n and q with positivity, Fin n tuples of positive natural lifts, real sine and real threshold, and finite sets in ZMod q. The sum and coprimality imply p_i<q.",
+        "evidence": {
+          "audit_sha256": "8ad616a3dd0233d451a8beb48049b63b52a16857c5a5e35560aa09a770661fd4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29d6d29942ec1d6970f10828a79e4a397ca1e2b0504c567e3b7881837cdc02ae"
+        },
+        "nonvacuity": "The pinned proof specializes to n=3, q=7, p=(1,2,3), with sum 6 and equality in every row. Its modulus conclusion holds and its ordinary set conclusion fails.",
+        "preparer": "site-publication-28f8aa253c5980aca9ba3cd83248bf6b6572fb09",
+        "reviewer": "site-review-D5p2BHqYC0DH4UxN44lmE70xNIo3G2CdYnKcICVXZ94",
+        "source_sha256": "dda3a75bda5e4c392769b1fdb93cb4606e6ba4802ec408b56835029fb4a4bf87",
+        "target_digest": "2ac967330d9fcf8b10ede22a681e1b6df9ad3f55b05d4b909a0873fdda2b5dd7"
+      },
       "source": {
         "authors": [
           "Ron Graham",
@@ -35,7 +59,7 @@
         "revision": "28f8aa253c5980aca9ba3cd83248bf6b6572fb09",
         "sha256": "dda3a75bda5e4c392769b1fdb93cb4606e6ba4802ec408b56835029fb4a4bf87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ac967330d9fcf8b10ede22a681e1b6df9ad3f55b05d4b909a0873fdda2b5dd7"
     }
   }
