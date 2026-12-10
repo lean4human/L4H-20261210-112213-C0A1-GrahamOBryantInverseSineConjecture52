@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112213-C0A1-GrahamOBryantInverseSineConjecture52",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,q$ be positive integers with $q>(7/4)^n$. Let $p_1,\\ldots,p_n$ be pairwise distinct positive integers, each coprime to $q$, with $\\sum_{i=1}^{n}p_i\\le q$. Write $\\bar p_i$ for the multiplicative inverse of $p_i$ modulo $q$. Suppose that for every $k\\in\\{1,\\ldots,n\\}$,\n\n$$\n\\frac{2}{\\sin(\\pi/q)} \\le \\sum_{i=1}^{n}\\frac{1}{\\left|\\sin\\left(\\pi p_k\\bar p_i/q\\right)\\right|}.\n$$\n\nProve or disprove that these hypotheses imply both conclusions below.\n\n$$\nq=2^n-1,\\qquad\n\\{p_1,\\ldots,p_n\\}\\equiv\\{2^0,2^1,\\ldots,2^{n-1}\\}\\pmod q.\n$$",
+          "title": "Graham–O’Bryant Conjecture 5.2 on inverse-sine sums and residue sets",
+          "value": "The conjecture is a proposed step toward bounding the modulus of a counterexample to Fraenkel’s tiling conjecture. Its row inequalities retain absolute values of sines while its conclusion specifies actual residue classes."
+        },
+        "zh": {
+          "statement": "设 $n,q$ 为正整数且 $q>(7/4)^n$。设 $p_1,\\ldots,p_n$ 是两两不同的正整数，各自与 $q$ 互素，且 $\\sum_{i=1}^{n}p_i\\le q$。以 $\\bar p_i$ 表示 $p_i$ 模 $q$ 的乘法逆元。假设对每个 $k\\in\\{1,\\ldots,n\\}$ 都有\n\n$$\n\\frac{2}{\\sin(\\pi/q)} \\le \\sum_{i=1}^{n}\\frac{1}{\\left|\\sin\\left(\\pi p_k\\bar p_i/q\\right)\\right|}.\n$$\n\n证明或否证这些假设同时推出下列两个结论。\n\n$$\nq=2^n-1,\\qquad\n\\{p_1,\\ldots,p_n\\}\\equiv\\{2^0,2^1,\\ldots,2^{n-1}\\}\\pmod q.\n$$",
+          "title": "Graham–O’Bryant 猜想 5.2：正弦倒数和与剩余类集合",
+          "value": "原文提出这一猜想，希望借此限制 Fraenkel 铺砌猜想反例的模数。行和不等式只使用正弦的绝对值，而结论指定了实际的剩余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ron Graham",
+          "Kevin O’Bryant"
+        ],
+        "locator": "§5 “Proving Fraenkel’s Conjecture”, Conjecture 5.2, printed p. 302 (PDF p. 20), including the displayed row inequality and the following conclusion. See also footnote (4) on the same page.",
+        "path": "README.md",
+        "prior_credit": "Ron Graham and Kevin O’Bryant proposed the assertion in Conjecture 5.2. TrureTuring refutes the full implication in the cited fixed Lean declaration. The counterexamples satisfy the claimed modulus equality and violate the ordinary residue-set equality.",
+        "revision": "28f8aa253c5980aca9ba3cd83248bf6b6572fb09",
+        "sha256": "dda3a75bda5e4c392769b1fdb93cb4606e6ba4802ec408b56835029fb4a4bf87"
+      },
+      "state": "preparing",
+      "target_digest": "2ac967330d9fcf8b10ede22a681e1b6df9ad3f55b05d4b909a0873fdda2b5dd7"
+    }
+  }
 }
