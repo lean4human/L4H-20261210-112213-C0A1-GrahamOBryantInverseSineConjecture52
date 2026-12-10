@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive n ensures (7/4)^n>1, hence q≥2 and the left sine is positive.",
+      "clause": "domain-threshold",
+      "conclusion": "The threshold is an antecedent of the implication yielding both dyadic conclusions.",
+      "definitions": "The natural domain has explicit positivity and the base 7/4 is formed in ℝ before exponentiation.",
+      "dependencies": "Mathlib supplies natural numbers, Fin, real casts and real powers and order.",
+      "hypotheses": "The strict inequality q>(7/4)^n in the source is precisely the reversed-side real inequality in Lean.",
+      "nonvacuity": "The archived n=3, q=7 example satisfies both positivity guards and the strict threshold.",
+      "quantifiers": "Universal quantifiers cover every positive n and q and every length-n tuple of natural numbers.",
+      "scope_and_credit": "The positive numerator context comes from pp. 297 and 301. The strict threshold belongs to Conjecture 5.2 on p. 302.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum bound gives p_i≤q. Coprimality and q>1 exclude p_i=q, so every p_i lies in (0,q).",
+      "clause": "numerators",
+      "conclusion": "The conclusion applies to the residue image of the very same tuple under all the premises.",
+      "definitions": "Fin n → ℕ models the indexed list of lifts, and Function.Injective expresses pairwise distinctness.",
+      "dependencies": "Mathlib Nat.Coprime identifies units of ZMod q and Fin models the finite index set.",
+      "hypotheses": "Individual coprimality and distinctness are directly stated at p. 302. Positivity follows the numerator context on p. 297.",
+      "nonvacuity": "The archived specialization has distinct positive unit numerators 1, 2, 3 at modulus 7.",
+      "quantifiers": "Every i in Fin n has positive p i and individual coprimality. Injectivity quantifies over pairs of indices.",
+      "scope_and_credit": "The original conjecture permits composite modulus and arbitrary enumeration of distinct numerators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the sum to q and strict inequality of the sum below q are both allowed.",
+      "clause": "sum",
+      "conclusion": "This premise contributes to both conclusions of the same implication.",
+      "definitions": "The sum is a natural-number sum of actual positive representatives before reduction.",
+      "dependencies": "Mathlib BigOperators and the natural-number order implement this finite sum.",
+      "hypotheses": "The source gives a weak upper bound by q. Lean preserves the non-strict inequality.",
+      "nonvacuity": "The archived specialization has sum 1+2+3=6≤7, within the weak bound.",
+      "quantifiers": "The sum runs over every member of the universally quantified tuple.",
+      "scope_and_credit": "The source p. 302 uses ≤q. The archive follow-up restricting to equality is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product is a nonzero unit modulo q, with representative in 1,…,q−1, giving nonzero sine.",
+      "clause": "modular-inverse",
+      "conclusion": "Any integer lift of the product differs from its reduced value by a multiple of q, so its absolute sine is the same.",
+      "definitions": "The modular inverse and multiplication take place in ZMod q before the reduced representative is cast to ℝ.",
+      "dependencies": "The modular inverse convention is introduced on p. 283, and Mathlib ZMod supplies inverse and value.",
+      "hypotheses": "Coprimality makes p_i and its inverse units. The strict threshold supplies q>1.",
+      "nonvacuity": "Each element of the archived tuple (1,2,3) at q=7 is invertible modulo 7.",
+      "quantifiers": "Each i in Fin n has an inverse under the individual coprimality premise, and k ranges over all rows.",
+      "scope_and_credit": "The archived quotation preserves the overbar flattened in the PDF text extraction. The notation agrees with the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal contributes 1/sin(π/q), as its product is one. Every other product has nonzero residue too.",
+      "clause": "full-rows",
+      "conclusion": "The complete collection of row bounds jointly implies the conjunction of the claimed dyadic conclusions.",
+      "definitions": "Each row is a real sum of reciprocals of absolute sines of the modular product angles.",
+      "dependencies": "Mathlib BigOperators, Real.sin, absolute value and ZMod implement the source equation; the source context is Lemma 4.5.",
+      "hypotheses": "The target separately contains ∀ k, 2 / Real.sin (Real.pi / (q : ℝ)) ≤ grahamOBryantInverseSineRow q p k, matching the displayed weak inequality.",
+      "nonvacuity": "The fixed proof-local family attains equality in every row, and its n=3 specialization satisfies the premise.",
+      "quantifiers": "The premise universally quantifies k in Fin n and the row sums over all i in Fin n.",
+      "scope_and_credit": "Conjecture 5.2 at p. 302 states the complete universal row premise. No actual Beatty covering is required by this assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For 1≤r<q the representative angle πr/q lies in (0,π), with r=1 on the diagonal.",
+      "clause": "denominator-and-diagonal",
+      "conclusion": "All reciprocals have ordinary nonzero denominators under the premise, ensuring agreement with the displayed real expression.",
+      "definitions": "Changing the inverse lift changes the angle by an integer multiple of π, preserving the magnitude of sine.",
+      "dependencies": "Real sine positivity on (0,π) and invertibility in ZMod derive the explanatory properties from the original premises.",
+      "hypotheses": "The threshold gives q>1, and coprimality makes the product of the numerator and inverse a unit.",
+      "nonvacuity": "The existing proof explicitly records all row denominators as nonzero in its proof-local family.",
+      "quantifiers": "Both i and k range over the same full finite set, so every row includes the diagonal.",
+      "scope_and_credit": "The frozen assumptions faithfully explain the row and inverse convention of p. 302 without adding mathematical restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity guard ensures 2^n≥2, so natural subtraction does not truncate.",
+      "clause": "modulus",
+      "conclusion": "The first conjunct is exactly q=2^n−1 and the second conjunct remains separately required.",
+      "definitions": "Natural exponentiation and subtraction agree with the intended integer expression for positive n.",
+      "dependencies": "Mathlib natural powers, subtraction, equality and conjunction express the conclusion.",
+      "hypotheses": "All arithmetic and row premises precede this first conjunct in the implication.",
+      "nonvacuity": "The archived n=3, q=7 counterexample satisfies this conjunct while failing the set conjunct.",
+      "quantifiers": "The equality is asserted for all n,q,p meeting every antecedent.",
+      "scope_and_credit": "The authors state this equality at p. 302 and discuss its exception in footnote (4). The fixed declaration does not establish a general modulus-only result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first exponent is zero and the last is n−1. Positive distinct lifts below q yield distinct residue classes.",
+      "clause": "residue-set",
+      "conclusion": "The equality is the second conjunct of the consequent and compares actual residue classes.",
+      "definitions": "Finset image compares ordinary sets in ZMod q independently of enumeration order.",
+      "dependencies": "Mathlib Finset.univ.image, natural casts into ZMod and powers express the two sets.",
+      "hypotheses": "The residue-set equality is required under precisely the same complete premises as the modulus equality.",
+      "nonvacuity": "The archived q=7 specialization has residues {1,2,3} differing from {1,2,4} while meeting the full hypotheses.",
+      "quantifiers": "Both images range over every index in Fin n. Exponents i.val are exactly 0 through n−1.",
+      "scope_and_credit": "The ordinary residue-set conclusion is the second conjunct of Conjecture 5.2 on p. 302. Its failure yields the fixed refutation of the conjunction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29d6d29942ec1d6970f10828a79e4a397ca1e2b0504c567e3b7881837cdc02ae",
+  "repository": "lean4human/L4H-20261210-112213-C0A1-GrahamOBryantInverseSineConjecture52",
+  "reviewer_operation": "site-review-D5p2BHqYC0DH4UxN44lmE70xNIo3G2CdYnKcICVXZ94",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire Conjecture 5.2 from printed p. 302 (PDF p. 20) was checked, including the modular inverse convention in the Introduction p. 283 and positive numerator context in §4.2 p. 297 and §5 p. 301. Every hypothesis, the full row inequality for every k, and both conclusions occur in the frozen README and Target. The strict real threshold, weak natural sum bound, modular product, diagonal, nonzero denominators and ordinary residue-set equality are preserved. Fin n reindexes the source [n] and the natural exponents span 0 through n−1. Footnote (4) reports computational support and the motivating improved bound. The 2005 authors state the conjecture without resolving it. The later pinned TrureTuring declaration refutes the conjunction; related independent questions carry separate coordinates.",
+  "source_digest": "dda3a75bda5e4c392769b1fdb93cb4606e6ba4802ec408b56835029fb4a4bf87",
+  "target_id": "proposition"
+}
